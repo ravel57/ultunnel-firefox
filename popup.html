@@ -5,7 +5,7 @@
 	<style>
 		body {
 			font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-			width: 320px;
+			width: 340px;
 			margin: 12px;
 		}
 
@@ -34,6 +34,7 @@
 			display: inline-block;
 			width: 46px;
 			height: 26px;
+			flex: 0 0 auto;
 		}
 
 		.switch input {
@@ -72,10 +73,50 @@
 			transform: translateX(20px);
 		}
 
+		.profileRow {
+			margin-top: 10px;
+			display: flex;
+			flex-direction: column;
+			gap: 6px;
+		}
+
+		.profileLabel {
+			font-size: 12px;
+			opacity: .75;
+		}
+
+		.profileSelect {
+			width: 100%;
+			padding: 7px 10px;
+			border-radius: 8px;
+			border: 1px solid rgba(0, 0, 0, .18);
+			background: #fff;
+			font-size: 13px;
+			cursor: pointer;
+		}
+
+		.profileSelect:disabled {
+			opacity: .6;
+			cursor: default;
+		}
+
 		.hint {
 			font-size: 12px;
 			opacity: .75;
 			margin-top: 8px;
+		}
+
+		.status {
+			font-size: 12px;
+			padding: 8px 10px;
+			border-radius: 8px;
+			margin-bottom: 12px;
+			background: #fff4e5;
+			color: #8a4b00;
+		}
+
+		.status[hidden] {
+			display: none;
 		}
 
 		.disabled {
@@ -85,6 +126,8 @@
 	</style>
 </head>
 <body>
+<div id="desktopStatus" class="status" hidden></div>
+
 <div class="row">
 	<div>Туннелировать весь трафик</div>
 	<label class="switch">
@@ -105,6 +148,11 @@
 		</label>
 	</div>
 	<div id="siteInfo" class="sub"></div>
+
+	<div id="profileRow" class="profileRow" hidden>
+		<label class="profileLabel" for="siteProfileSelect">Профиль для этого сайта</label>
+		<select id="siteProfileSelect" class="profileSelect"></select>
+	</div>
 </div>
 
 <div id="hint" class="hint"></div>

@@ -1,12 +1,20 @@
 {
   "manifest_version": 2,
   "name": "ULtunnel - browser-plugin",
-  "version": "2.0",
-  "description": "Авто-переключение SOCKS5 127.0.0.1:5613 по доменам",
+  "version": "2.2",
+  "description": "Авто-переключение SOCKS5-прокси ULtunnel и выбор профиля для каждого сайта",
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "96": "icons/icon-96.png",
+    "128": "icons/icon-128.png"
+  },
   "permissions": [
     "proxy",
     "storage",
-    "tabs",
+    "activeTab",
+    "alarms",
     "<all_urls>"
   ],
   "background": {
@@ -18,16 +26,22 @@
     "default_popup": "popup.html",
     "default_title": "ULtunnel - browser-plugin",
     "default_icon": {
-      "512": "icons/icon-512.png"
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
     }
   },
   "browser_specific_settings": {
     "gecko": {
-      "id": "petyalom@yandex.ru",
+      "id": "browser-plugin@ultunnel.ru",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": ["none"]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   }
 }
